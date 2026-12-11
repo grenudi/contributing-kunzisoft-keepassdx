@@ -9,3 +9,7 @@ The work is done with the help of Claude Code, using the public agent setup [ide
 One file per round, numbered in order: the drafts exactly as I read them before posting.
 
 - [1. First round: seven comment drafts](logs/1-first-round-seven-comment-drafts.md) (2026-12-11), all seven posted the same day
+
+## The knowledge base
+
+The rest - the research behind each round, where each comment stands, my words to the agents, the decisions and the work ahead - is a [tad](https://github.com/creation-guidelines/tad-engine) knowledge base following [ideal-knowledge-base](https://github.com/grenudi/ideal-knowledge-base): `data/` for the rows, `research/` for their material, `docs/` for the pages rendered from them. Agents start at [AGENTS.md](AGENTS.md).
