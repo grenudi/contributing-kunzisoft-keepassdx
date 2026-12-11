@@ -1,0 +1,9 @@
+2823	2026-11-29	2026-12-11T13:20:18Z	ordanexa	false	Improve Google Drive database refresh and safe reload via SAF
+2806	2026-11-20	2026-12-09T13:31:40Z	JonMusker	false	Keep access to a synced database through a permission on its folder #2573
+2670	2026-08-30	2026-11-20T23:17:07Z	tlercher	false	Argon2 perf: use persistent threads instead of one per segment
+2612	2026-07-15	2026-07-29T11:42:33Z	denisps	false	Feature: CSV import
+2572	2026-06-14	2026-08-06T17:39:56Z	empratyush	false	Handle revoked database file access with reselect flow
+2546	2026-05-24	2026-05-24T11:58:10Z	dbankmann	true	Add KeeShare write/export to container file
+2086	2025-07-17	2025-07-22T10:49:05Z	CrazyCraftix	true	Show Spaces in Passwords
+1449	2022-11-27	2025-05-28T19:30:50Z	brudaswen	false	Add a custom content provider that can download icons
+1359	2022-07-05	2024-12-10T10:15:03Z	plamenjm	false	Unlock DB using NFC tag. Select entry using NFC tag. Use secure NFC tags.
