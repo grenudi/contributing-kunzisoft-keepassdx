@@ -23,12 +23,12 @@ These points come from what J-Jamet did with round 1. They are recorded as decis
 
 | # | Thread | Method | Why it is worth his time |
 |---|---|---|---|
-| 1 | #2486, AES-GCM | M1, M2, M5 | The 4.6.1 changelog says it replaces AES-**CCM**, but the code replaces AES-**CBC**. This is a one-word fix in three files. |
-| 2 | #2844, Bouncy Castle | M1, M2, M5 | The 4.6.1 changelog cites #2830, a closed passkey PR. The Bouncy Castle PR merged today is #2845. |
-| 3 | #2849, biometrics on GrapheneOS | M1, M4, M5 | It duplicates #2677: the same message, which he already explained there as an OS-side limit. |
-| 4 | #2839, database does not open | M2, M3, M4, M5 | He said he doesn't know which key-file problem it is. It is a crash: an `Error` thrown while reading the whole key file escapes `catch (e: Exception)`. His own #2663 is the matching feature. |
-| 5 | #2847, Magikeyboard app id | M2, M3, M4, M5 | He asked for ideas. The keyboard read the app id itself from #1010 (2022) until his own change of 2026-12-05. Android's check makes that id trustworthy. This is the finding only: he removed it 6 days ago, so we ask why rather than propose putting it back. |
-| 6 | #2687, the 800-line reply | M4 | This is still open from round 1. The options are to leave it or to acknowledge briefly. |
+| 1 | #2486, AES-GCM | M1, M2, M5, L7 | The 4.6.1 changelog says it replaces AES-**CCM**, but the code replaces AES-**CBC**. This is a one-word fix in three files. |
+| 2 | #2844, Bouncy Castle | M1, M2, M5, L3, L7 | The 4.6.1 changelog cites #2830, a closed passkey PR, where the Bouncy Castle PR is #2845, in all three changelog files. |
+| 3 | #2849, biometrics on GrapheneOS | M4, M5, L1, L2 | It brings both sides of the linked GrapheneOS thread: a GrapheneOS developer calls it likely an app bug, and the reporter found that a second app also lost biometrics while a secondary profile still works. It also notes that the message is the one in #2677. It does not restate his cause. |
+| 4 | #2839, database does not open | M2, M3, M4, M5, L4 | He said he will make the silent error visible. The finding: it is a crash, so a change inside `catch (e: Exception)` will not see it. The error is most likely an `OutOfMemoryError` from reading the whole key file. |
+| 5 | #2847, Magikeyboard app id | M2, M3, M4, M5, L3, L5, L6 | It answers his "cannot retrieve the appId on its own" in the first line: Android gives the id and checks it. KeePassDX read it from 2022 until 9a12589, the same change that added the signature check. Finding only: it asks why it was removed. |
+| 6 | #2687, the 800-line reply | M4 | Still open from round 1. The recommendation is (b), a one-line acknowledgement, because he @-mentioned grenudi. |
 
 ## Reflection on round 1's replies
 
@@ -50,7 +50,7 @@ On 2026-12-11 at 20:04 UTC there were 577 open issues and 9 open PRs; round 1 ha
 |---|---|---|
 | 4.6.1 CHANGELOG, #2486 line | **kept (draft 1)** | It says AES-CCM where the code replaces AES-CBC. |
 | 4.6.1 CHANGELOG, Bouncy Castle line | **kept (draft 2)** | It cites #2830 where the merged PR is #2845. |
-| #2849 biometrics on GrapheneOS | **kept (draft 3)** | A duplicate of #2677 (same message, labeled out of scope by him). The reporter themself links #2677 in the GrapheneOS thread, but not in this one. |
+| #2849 biometrics on GrapheneOS | **kept (draft 3)** | He replied at 18:21Z that 4.6.0 changed nothing in biometrics. The linked GrapheneOS thread has facts he has not seen: a GrapheneOS developer blames the app, and a second app lost biometrics too. The message is the one in #2677 (labeled out of scope), but this is a different OS and device, so the draft points to it without calling it a duplicate. |
 | #2839 database does not open | **kept (draft 4)** | His open point is "I don't know which one". |
 | #2847 Magikeyboard app id | **kept (draft 5)** | His open question: "If someone has other ideas…". |
 | #2848 search by word start | skipped | He answered and called it a feature. #2439 (closed, "contains" search) is the same misunderstanding, but he answered this one himself, so a pointer adds nothing. |
@@ -62,6 +62,23 @@ On 2026-12-11 at 20:04 UTC there were 577 open issues and 9 open PRs; round 1 ha
 | #2492 (round 1's lead) | still skipped | `mainScope` is never cancelled, and every task with a runnable reaches its result callback, so I found no path that leaves `temporarilyDisableLock` stuck. The hypothesis is unproven. |
 | #2846 low-memory crash | skipped | No reply and no open question. It may share a root with draft 4 (reading whole files into memory), but I did not check that. |
 | Round 1's threads | no new comment | Each was acted on, closed, or is waiting on him. |
+
+
+## The review, and what changed
+
+r-k-kih (reviewer) read every thread and checked every link at its ref (notes folder, `r-k-kih--round-2-review.md`). Verdicts: drafts 1 and 2 post, drafts 3, 4 and 5 revise, and (b) for #2687. I checked the new claims and accepted every point. `553098f` stores `mFormPackageName = info.packageName`. 4.6.0 was published on 2026-12-06T22:42Z. No thread had a new reply at 20:30 UTC.
+
+Its lessons extend the method (decision 2026-12-11-round-2-review-lessons):
+
+| | Point |
+|---|---|
+| L1 | Just before handover, re-read every thread for maintainer replies, and answer the latest one. |
+| L2 | Quote a linked thread for both sides, the other project's maintainers included. |
+| L3 | No relative times ("today", "yesterday", "6 days ago") in comment text; use dates. |
+| L4 | When he has announced a fix, the first line says how the finding bears on it. |
+| L5 | When the finding contradicts something he said, the first line says so plainly. |
+| L6 | Each linked claim says exactly what the link shows. |
+| L7 | A changelog fix names every file the line is in (CHANGELOG and both store changelogs). |
 
 ---
 
@@ -75,75 +92,78 @@ I found this with the help of Claude Code (Claude Opus 5.5), using an agent setu
 </details>
 ```
 
-## Draft 1: #2486 "Device unlock uses AES-CBC instead of AES-GCM" (M1, M2, M5)
+## Draft 1: #2486 "Device unlock uses AES-CBC instead of AES-GCM" (M1, M2, M5, L7)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2486
 
-> The 4.6.1 changelog says "Add AES-GCM to replace AES-**CCM**", but [`1fc538d`](https://github.com/Kunzisoft/KeePassDX/commit/1fc538dc991b2e207b53617912c1ffc2d081d83b) replaces AES-**CBC**, as this issue describes: [`DeviceUnlockCipherAlgorithm.kt`](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/app/src/main/java/com/kunzisoft/keepass/biometric/DeviceUnlockCipherAlgorithm.kt) keeps `AES_CBC_PKCS7` for old keys and uses `AES_GCM_NO_PADDING` for new ones. "CCM" is in [`CHANGELOG` L4](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/CHANGELOG#L4) and in both `changelogs/46100.txt` (en-US, fr-FR).
+> Small changelog fix: the 4.6.1 line says "AES-GCM to replace AES-**CCM**", but this change replaces AES-**CBC**, as this issue says. [`1fc538d`](https://github.com/Kunzisoft/KeePassDX/commit/1fc538dc991b2e207b53617912c1ffc2d081d83b) keeps `AES_CBC_PKCS7` for old keys and uses `AES_GCM_NO_PADDING` for new ones ([`DeviceUnlockCipherAlgorithm.kt`](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/app/src/main/java/com/kunzisoft/keepass/biometric/DeviceUnlockCipherAlgorithm.kt)). "CCM" is in [`CHANGELOG` L4](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/CHANGELOG#L4) and in both `changelogs/46100.txt` files (en-US, fr-FR).
 
-Checked: the commit's diff adds `AES_CBC_PKCS7` (`BLOCK_MODE_CBC`, `PKCS7Padding`) and `AES_GCM_NO_PADDING`, and nothing about CCM. The issue's own text names AES-CBC + PKCS7.
+Checked: the commit's diff adds `AES_CBC_PKCS7` (`BLOCK_MODE_CBC`, `PKCS7Padding`) and `AES_GCM_NO_PADDING`, and nothing about CCM. The issue's own text names AES-CBC + PKCS7. The reviewer checked all three files.
 
-## Draft 2: #2844 "Update Bouncy Castle to 1.85" (M1, M2, M5)
+## Draft 2: #2844 "Update Bouncy Castle to 1.85" (M1, M2, M5, L3, L7)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2844
 
-> The 4.6.1 changelog line "Update Bouncy Castle to 1.87 #2830 #2844" cites #2830, a closed PR about passkey PRF. The Bouncy Castle update merged today is #2845 ([`CHANGELOG` L5](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/CHANGELOG#L5)).
+> Small changelog fix: the 4.6.1 line "Update Bouncy Castle to 1.87 #2830 #2844" cites #2830, which is the closed passkey PRF PR. The Bouncy Castle PR is #2845. The line is in [`CHANGELOG` L5](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/CHANGELOG#L5) and in both `changelogs/46100.txt` files (en-US, fr-FR).
 
 Checked:
-- #2830 is "fix: Support prfAlreadyHashed extension for cross-device passkey PRF", closed on 2026-12-08.
-- #2845 is "Update Bouncy Castle to 1.87" by Dio77799, merged at 17:44 UTC. The line was added in `eb740e5` at 18:47 +01:00.
+- #2830 is "fix: Support prfAlreadyHashed extension for cross-device passkey PRF", closed unmerged on 2026-12-08; its thread never mentions Bouncy Castle (the reviewer read it).
+- #2845 is "Update Bouncy Castle to 1.87" by Dio77799, merged on 2026-12-11.
+- The same line is in en-US and fr-FR 46100.txt.
 
-Not checked: whether he meant #2830 for a reason I can't see. The draft only states what each number is.
+Two comments rather than one on #2486, because each belongs in its own thread.
 
-## Draft 3: #2849 "Unable to enable biometrics in Pixel9a Graphene OS" (M1, M4, M5)
+## Draft 3: #2849 "Unable to enable biometrics in Pixel9a Graphene OS" (M4, M5, L1, L2)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2849
 
-> This looks like #2677: the same "Could not find the corresponding hardware" message, which you explained there as `BiometricManager.canAuthenticate` failing on the OS side. In the linked GrapheneOS issue, the reporter adds that an authenticator app lost biometrics in the same update ([os-issue-tracker#9371](https://github.com/GrapheneOS/os-issue-tracker/issues/9371)).
+> Two details from the linked GrapheneOS thread ([os-issue-tracker#9371](https://github.com/GrapheneOS/os-issue-tracker/issues/9371)) that are not here. A GrapheneOS developer thinks it is "likely an app bug causing an Android 17 QPR2 compatibility issue". The reporter then found that an authenticator app also lost biometrics after the same update, in the same (owner) profile, while Microsoft Authenticator in a secondary profile still uses biometrics. The message is the same as in #2677.
 
 Checked:
-- #2677 is open and labeled `out of scope`; his 2026-09-02 comment explains the message.
-- In GrapheneOS #9371, the reporter wrote at 17:39 UTC that an authenticator app has the same issue.
+- His 18:21Z reply: 4.6.0 changed nothing in biometrics, and 4.6.1's AES-GCM is unrelated to detection.
+- In GrapheneOS #9371, thestinger (GrapheneOS) wrote the quote at 15:42Z. The reporter's 17:39Z comment says the owner profile is locked with a PIN and has no Google services, and that Microsoft Authenticator in a secondary profile works.
+- #2677 is open and labeled `out of scope` (HyperOS, Xiaomi Pad 7).
 
-## Draft 4: #2839 "Database doesn't open, instead KP get's back to start" (M2, M3, M4, M5)
+The draft draws no conclusion: both sides are his to weigh. Dropping it is also defensible, since he has answered, but the GrapheneOS developer's claim is aimed at his app.
+
+## Draft 4: #2839 "Database doesn't open, instead KP get's back to start" (M2, M3, M4, M5, L4)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2839
 
-> It is a crash, not a caught error. In the log, the process dies at [`MainCredential.kt:94`](https://github.com/Kunzisoft/KeePassDX/blob/a4b10536566ed8d75948971073be20e730e25e33/app/src/main/java/com/kunzisoft/keepass/database/MainCredential.kt#L94) (`readBytes()` of the whole key file), and the service restarts. That call is inside [`LoadDatabaseRunnable`'s `try`](https://github.com/Kunzisoft/KeePassDX/blob/a4b10536566ed8d75948971073be20e730e25e33/app/src/main/java/com/kunzisoft/keepass/database/action/LoadDatabaseRunnable.kt#L52-L77), which catches only `Exception`. So an `Error` escaped, almost surely `OutOfMemoryError` from a large key file. The paste is filtered by package name and drops the `FATAL EXCEPTION` line that would name it. Your #2663 would show which file it is.
+> This is a crash, not a silent error, so a change inside `catch (e: Exception)` will not make it visible. In the log, the process dies in [`MainCredential.kt:94`](https://github.com/Kunzisoft/KeePassDX/blob/a4b10536566ed8d75948971073be20e730e25e33/app/src/main/java/com/kunzisoft/keepass/database/MainCredential.kt#L94), which reads the whole key file with `readBytes()`, called from [`LoadDatabaseRunnable.kt:56`](https://github.com/Kunzisoft/KeePassDX/blob/a4b10536566ed8d75948971073be20e730e25e33/app/src/main/java/com/kunzisoft/keepass/database/action/LoadDatabaseRunnable.kt#L52-L77) inside a `try` that catches only `Exception`. Android then restarts the crashed `DatabaseTaskNotificationService`. So what was thrown is an `Error`, most likely an `OutOfMemoryError` from a large key file. The paste keeps only lines with the package name, so the line that names the error is missing.
 >
-> @Semmelrocks, how large is the key file?
+> @Semmelrocks, how large is your key file?
 
 Checked:
 - In the reporter's log, pid 21039 dies at 20:46:57.871 with MainCredential.kt:94 → :85 → LoadDatabaseRunnable.kt:56, then "Scheduling restart of crashed service … DatabaseTaskNotificationService".
 - At 4.5.9, L56 is inside `try` (L52) and `catch (e: Exception)` (L75); develop is the same.
-- #2663 ("File errors do not distinguish between the database and the keyfile") was opened by J-Jamet.
 - No issue mentions an OutOfMemoryError with a key file.
 
-M3: no fix is proposed. Whether to catch the `Error`, limit the size, or hash the key file as a stream is his call; the draft gives only the finding.
+M3 and L4: the first line is a finding about the fix he announced, not a fix of ours. How to handle the `Error` is his call. The #2663 line is dropped: #2663 marks caught errors, and the stack already names the key file.
 
-Not checked: the exception type itself; the draft says "almost surely".
+Not checked: the exception type itself; the draft says "most likely".
 
-## Draft 5: #2847 "Magikeyboard incorrectly detects current application ID" (M2, M3, M4, M5)
+## Draft 5: #2847 "Magikeyboard incorrectly detects current application ID" (M2, M3, M4, M5, L3, L5, L6)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2847
 
-> Until 4.6.0 the keyboard did read the app id itself. [`553098f`](https://github.com/Kunzisoft/KeePassDX/commit/553098f9bef793684b78a9f535783b02a380af48) (#1010) set `applicationId = info.packageName` in `onStartInputView`, and [`9a12589`](https://github.com/Kunzisoft/KeePassDX/commit/9a1258961d5078d35ee44ebdbef4b18155d2db12) (2026-12-05) removed it. That fits "working as recently as yesterday". Android checks [`EditorInfo.packageName`](https://developer.android.com/reference/android/view/inputmethod/EditorInfo#packageName) against the client's uid and rejects a client that reports another package ([`InputMethodManagerService`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java), "Rejecting this client as it reported an invalid package name"), so the id could feed the signature check. Was it removed for a reason that rules it out?
+> The keyboard can get the app id on its own: Android gives it in [`EditorInfo.packageName`](https://developer.android.com/reference/android/view/inputmethod/EditorInfo#packageName) and checks it against the app's uid. [`InputMethodManagerService`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java) rejects a client that reports another package ("Rejecting this client as it reported an invalid package name"). KeePassDX read it in `onStartInputView` from [`553098f`](https://github.com/Kunzisoft/KeePassDX/commit/553098f9bef793684b78a9f535783b02a380af48) (#1010, 2022). [`9a12589`](https://github.com/Kunzisoft/KeePassDX/commit/9a1258961d5078d35ee44ebdbef4b18155d2db12) (2026-12-05) removed that read in the same change that added the signature check, so 4.6.0 is the first release without it. Was it removed for a reason that rules it out?
 
 Checked:
-- `553098f` "Manage package name from Magikeyboard #1010" (2022-04-05) and `9a12589` both touch `packageName` in MagikeyboardService. `9a12589` removes `addSearchInfo(… applicationId = info.packageName …, TypeMode.MAGIKEYBOARD)`, and 4.6.0 is the first tag that contains it.
-- The IMMS check is in AOSP from android-6.0.1 to main.
-- #2394's fixes (`29f76a5`, `7dfe729`) changed when the search context is cleared and which packages are filtered as browsers. They do not remove the packageName read.
+- `553098f` (2022-04-05) stores `mFormPackageName = info.packageName` in `onStartInputView`, later used as the application id.
+- `9a12589` ("feat: New allowed app by applicationId and domain, check app signature…") removes `addSearchInfo(… applicationId = info.packageName …, TypeMode.MAGIKEYBOARD)`.
+- 4.6.0, published 2026-12-06, is the first tag that contains it.
+- AOSP IMMS on main calls `checkIfPackageBelongsToUid(…, editorInfo.packageName)`, or rejects the client with that message.
 
-M3: he removed this himself 6 days ago, for a reason not given in the commit. So the draft gives the finding and asks; it does not propose putting it back. If he answers that it may come back, `AppUtil.buildSearchInfo` ([L256](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt#L256-L279)) already fills `appOrigin` from the package's signature. That would be the next comment, not this one.
+M3: he removed the read himself, in the change that added the signature check, so the draft asks rather than proposes putting it back. If he says it may come back, `AppUtil.buildSearchInfo` ([L256](https://github.com/Kunzisoft/KeePassDX/blob/eb740e5df3709934860df7db693c2542bae2fb1d/app/src/main/java/com/kunzisoft/keepass/utils/AppUtil.kt#L256-L279)) already fills `appOrigin` from the package's signature. That would be the next comment.
 
 ## Draft 6: #2687, the options from round 1 (M4, still open)
 
 Thread: https://github.com/Kunzisoft/KeePassDX/issues/2687
 
-J-Jamet's reply has had no answer since 09:46Z, and the reporter has not said why they need such a long note. That leaves:
+J-Jamet's reply of 2026-12-11 09:46Z has had no answer, and the reporter has not said why they need such a long note.
 
-- **(a) Leave it.** Nothing more goes into the thread.
-- **(b)** "You're right, sorry: that only repeated what you had already explained above. I don't have a long-note use case of my own, so I'll leave the question to the reporter."
-- **(b′)** "Fair point, that repeated your own explanation. Sorry for the noise."
+- **(b), recommended:** "You're right, sorry: that only repeated what you had already explained above. I don't have a long-note use case of my own, so I'll leave the question to the reporter." He @-mentioned grenudi, so one plain line closes it politely. It is a one-line acknowledgement, so it goes without the "How this was found" block.
+- **(a)** Leave it. Nothing more goes into the thread.
 
-Pointing to a reporter's use case is not possible: the thread has none. A one-line acknowledgement goes without the "How this was found" block.
+(b′) is withdrawn: "Fair point" and "noise" are idioms. Pointing to a reporter's use case is not possible: the thread has none.
