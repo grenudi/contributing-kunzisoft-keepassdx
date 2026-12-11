@@ -76,3 +76,21 @@ Rejected
 
 About
 : keepassdx-records-moved
+
+---
+
+
+<a id="2026-12-11-logs-renamed-actions-taken"></a>
+### logs/ renamed actions-taken/
+
+Entry date
+: 2026-12-11
+
+Done
+: git mv logs actions-taken; README heading and link, AGENTS.md, item keepassdx-comments-r1 (file, note) and backlog keepassdx-issue-help (note) point at actions-taken/; the author's turn 7 and decision 2026-12-11-actions-taken-not-logs (amends 2026-12-11-keepassdx-work-lives-here) recorded.
+
+Rejected
+: editing the older decision, turn and done records to say actions-taken (a decision is amended, never edited; a turn is verbatim; done records say what was done then)
+
+About
+: keepassdx-records-moved

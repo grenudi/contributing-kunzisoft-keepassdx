@@ -9,7 +9,7 @@ Status
 : done
 
 Note
-: Done 2026-12-11: the author read the reworked drafts and said post them; the 7 comments are on GitHub (upstream item keepassdx-comments-r1, sent; the drafts as he read them: logs/1-first-round-seven-comment-drafts.md). Follow-up: keepassdx-comment-watch.
+: Done 2026-12-11: the author read the reworked drafts and said post them; the 7 comments are on GitHub (upstream item keepassdx-comments-r1, sent; the drafts as he read them: actions-taken/1-first-round-seven-comment-drafts.md). Follow-up: keepassdx-comment-watch.
 
 Waits
 : the author

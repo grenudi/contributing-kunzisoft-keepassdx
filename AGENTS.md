@@ -1,6 +1,6 @@
 # AGENTS.md - contributing-kunzisoft-keepassdx
 
-The author's contributions to [Kunzisoft/KeePassDX](https://github.com/Kunzisoft/KeePassDX), one round at a time: `logs/N-name.md`
+The author's contributions to [Kunzisoft/KeePassDX](https://github.com/Kunzisoft/KeePassDX), one round at a time: `actions-taken/N-name.md`
 holds each round's drafts exactly as he read them before posting, and this repository's tad knowledge base holds the rest -
 the research behind each round, where each comment stands (`tad q upstreaming`), the author's words, decisions, the work ahead.
 Nothing is posted on KeePassDX but by the author, after he has read it. Licence 0BSD.
