@@ -21,7 +21,7 @@ About
 : keepassdx-issue-help
 
 File
-: logs/1-first-round-seven-comment-drafts.md
+: actions-taken/1-first-round-seven-comment-drafts.md
 
 Sent on
 : 2026-12-11
@@ -33,7 +33,7 @@ Waits
 : replies and reactions, read by the scheduled comment-watch
 
 Note
-: Posted as written on the author's word (turn 2026-12-11-010539) by the Top coordinator as grenudi, 2026-12-11 01:05:40-46 +01:00; each body read back from GitHub identical to the drafts and carrying the How-this-was-found block. The drafts as he read them: logs/1-first-round-seven-comment-drafts.md. Next: comment-watch's per-thread verdict (helped, neutral, unwelcome), recorded here by the Top.
+: Posted as written on the author's word (turn 2026-12-11-010539) by the Top coordinator as grenudi, 2026-12-11 01:05:40-46 +01:00; each body read back from GitHub identical to the drafts and carrying the How-this-was-found block. The drafts as he read them: actions-taken/1-first-round-seven-comment-drafts.md. Next: comment-watch's per-thread verdict (helped, neutral, unwelcome), recorded here by the Top.
 
 Last update
 : 2026-12-11

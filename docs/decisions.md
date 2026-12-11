@@ -59,3 +59,31 @@ Scope
 
 Tracked by
 : keepassdx-records-moved
+
+
+<a id="2026-12-11-actions-taken-not-logs"></a>
+### 2026-12-11-actions-taken-not-logs
+
+Date
+: 2026-12-11
+
+Brief
+: Each round's file lives in actions-taken/N-name.md, not logs/: logs reads like program logs
+
+Decision
+: The folder holding one file per round - the drafts exactly as the author read them before posting - is actions-taken/, each file actions-taken/N-name.md, numbered in order. It replaces logs/ in decision 2026-12-11-keepassdx-work-lives-here; the rest of that decision stands. The folder was moved with git mv so its history follows; the README, AGENTS.md, item keepassdx-comments-r1's file and note, and backlog keepassdx-issue-help's note name the new path. Records written before the rename (the author's turn 2026-12-11-010947, the session log 2026-12-11-keepassdx-records-moved, backlog keepassdx-records-moved) keep logs/ as they were said and done.
+
+Why
+: The author's turn 2026-12-11-011950: logs read like technical program logs; he suggested log-of-actions-take or something. The Top chose actions-taken: his words, plain, short, and it names what each file is - one round of what was done.
+
+Rejected
+: log-of-actions-taken (long); rounds (our jargon, not a word a reader brings); contributions (repeats the repository's name); logs (reads like a program's logs, the author's objection).
+
+About
+: keepassdx-records-moved
+
+Amends
+: 2026-12-11-keepassdx-work-lives-here
+
+Scope
+: this repository; the Top coordinator; comment-watch; any session adding a round
