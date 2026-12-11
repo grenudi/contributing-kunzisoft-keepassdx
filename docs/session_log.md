@@ -94,3 +94,18 @@ Rejected
 
 About
 : keepassdx-records-moved
+
+---
+
+
+<a id="2026-12-11-keepassdx-comments-r1-s-file-set-through-the"></a>
+### keepassdx-comments-r1's file set through the record
+
+Entry date
+: 2026-12-11
+
+Done
+: Its file (actions-taken/1-first-round-seven-comment-drafts.md) had been set by hand because ikb's upstream-item record took only upstream/. With the base on idealkb 0.38.0 and ikb 0.12.1 (grenudi/ideal-knowledge-base#173, #175; decision 2026-12-11-upstream-item-file-any-repo-path there), the item was recorded again through ikb upstream-item with every field from its own row; the row read back identical.
+
+About
+: keepassdx-issue-help

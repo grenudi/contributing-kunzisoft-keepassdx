@@ -8,7 +8,7 @@
 - [Hardware](hardware.md): 0
 - [Kinds](kinds.md): 7
 - [Research](research.md): 1
-- [Session Log](session_log.md): 5
+- [Session Log](session_log.md): 6
 - [Sources](sources.md): 3
 - [Summaries](summaries.md): 0
 - [Thing Answers](thing_answers.md): 0
